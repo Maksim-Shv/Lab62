@@ -1,0 +1,70 @@
+diff a/README.md b/README.md	(rejected hunks)
+@@ -1,5 +1,65 @@
+-# Vue 3 + Vite
++# Microblog API
+ 
+-This template should help get you started developing with Vue 3 in Vite. The template uses Vue 3 `<script setup>` SFCs, check out the [script setup docs](https://v3.vuejs.org/api/sfc-script-setup.html#sfc-script-setup) to learn more.
++A REST API for a microblog application built with Express.js and TypeScript.
+ 
+-Learn more about IDE Support for Vue in the [Vue Docs Scaling up Guide](https://vuejs.org/guide/scaling-up/tooling.html#ide-support).
++## Features
++
++- Create and manage authors
++- Create and manage posts with categories (Games, Sports, Study)
++- Filter posts by author and type
++- In-memory data storage
++
++## Getting Started
++
++### Install dependencies
++```bash
++npm install
++```
++
++### Run development server
++```bash
++npm run dev
++```
++
++Server will start at `http://localhost:3000`
++
++### Build for production
++```bash
++npm run build
++npm start
++```
++
++## API Endpoints
++
++### Authors
++- `GET /api/authors` - Get all authors
++- `GET /api/authors/:id` - Get author by ID
++- `POST /api/authors` - Create new author
++  ```json
++  {
++    "name": "John Doe",
++    "avatar": "https://example.com/avatar.png"
++  }
++  ```
++- `GET /api/authors/:id/posts` - Get all posts by author
++
++### Posts
++- `GET /api/posts` - Get all posts (optional query: `?authorId=123&type=Games`)
++- `GET /api/posts/:id` - Get post by ID
++- `POST /api/posts` - Create new post
++  ```json
++  {
++    "authorId": "123",
++    "title": "My Post",
++    "content": "Post content here",
++    "type": "Games"
++  }
++  ```
++
++Valid post types: `Games`, `Sports`, `Study`
++
++## Tech Stack
++
++- Express.js
++- TypeScript
++- CORS enabled

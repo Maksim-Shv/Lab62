@@ -1,0 +1,38 @@
+diff a/tsconfig.json b/tsconfig.json	(rejected hunks)
+@@ -1,27 +1,20 @@
+ {
+   "compilerOptions": {
+     "target": "ES2020",
+-    "useDefineForClassFields": true,
+     "module": "ESNext",
+-    "lib": ["ES2020", "DOM", "DOM.Iterable"],
+-    "skipLibCheck": true,
+-
++    "lib": ["ES2020"],
+     "moduleResolution": "bundler",
+-    "allowImportingTsExtensions": true,
+     "resolveJsonModule": true,
+     "isolatedModules": true,
+-    "noEmit": true,
+-    "jsx": "preserve",
+-
+     "strict": true,
+     "noUnusedLocals": true,
+     "noUnusedParameters": true,
+     "noFallthroughCasesInSwitch": true,
+-
+-    "paths": {
+-      "@/*": ["./src/*"]
+-    }
++    "skipLibCheck": true,
++    "esModuleInterop": true,
++    "outDir": "./dist",
++    "rootDir": "./src"
+   },
+-  "include": ["src/**/*.ts", "src/**/*.tsx", "src/**/*.vue"],
+-  "references": [{ "path": "./tsconfig.node.json" }]
+-}
+\ No newline at end of file
++  "include": ["src/**/*.ts"],
++  "exclude": ["node_modules", "dist"]
++}
