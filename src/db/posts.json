@@ -1,0 +1,26 @@
+[
+  {
+    "id": "1764279333015",
+    "authorId": "1764279326265",
+    "title": "фывфывфы",
+    "content": "фывфывфывфыв",
+    "type": "Sports",
+    "createdAt": "2025-11-27T21:35:33.015Z"
+  },
+  {
+    "id": "1764278778398",
+    "authorId": "1764278769851",
+    "title": "asdasd",
+    "content": "asdas",
+    "type": "Sports",
+    "createdAt": "2025-11-27T21:26:18.398Z"
+  },
+  {
+    "id": "1764021008121",
+    "authorId": "1764020991410",
+    "title": "My Gaming Post",
+    "content": "This is about games",
+    "type": "Games",
+    "createdAt": "2025-11-24T21:50:08.121Z"
+  }
+]

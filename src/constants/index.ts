@@ -1,6 +1,6 @@
-import type { PostType } from "@/types";
-
 // маппинг т.постов на цвета DaisyUI
+import { PostType } from "../types";
+
 export const POST_TYPE_COLORS: Record<PostType, string> = {
   Games: "primary",
   Sports: "secondary",

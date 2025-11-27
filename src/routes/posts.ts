@@ -1,72 +1,92 @@
 import express, { Request, Response } from "express";
-import { posts, authors } from "../models/data.js";
-import type { Post, PostType } from '../types';
+import { readPosts, writePosts, readAuthors } from "../utils/fileOperations.js";
+import type { Post, PostType } from "../types";
 
 const router = express.Router();
 
-// GET all posts
-router.get("/", (req: Request, res: Response) => {
-  const { authorId, type } = req.query;
+router.get("/", async (req: Request, res: Response) => {
+  try {
+    const { authorId, type } = req.query;
 
-  let filteredPosts = posts;
+    let posts = await readPosts();
 
-  if (authorId) {
-    filteredPosts = filteredPosts.filter((p) => p.authorId === authorId);
+    if (authorId) {
+      posts = posts.filter((p) => p.authorId === authorId);
+    }
+
+    if (type && type !== "all") {
+      posts = posts.filter((p) => p.type === type);
+    }
+
+    res.json(posts);
+  } catch (error) {
+    console.error("Error getting posts:", error);
+    res.status(500).json({ error: "Internal server error" });
   }
-
-  if (type && type !== "all") {
-    filteredPosts = filteredPosts.filter((p) => p.type === type);
-  }
-
-  res.json(filteredPosts);
 });
 
-// GET post by ID
-router.get("/:id", (req: Request, res: Response) => {
-  const post = posts.find((p) => p.id === req.params.id);
-  if (!post) {
-    res.status(404).json({ error: "Post not found" });
-    return;
+router.get("/:id", async (req: Request, res: Response) => {
+  try {
+    const posts = await readPosts();
+    const post = posts.find((p) => p.id === req.params.id);
+
+    if (!post) {
+      res.status(404).json({ error: "Post not found" });
+      return;
+    }
+
+    res.json(post);
+  } catch (error) {
+    console.error("Error getting post:", error);
+    res.status(500).json({ error: "Internal server error" });
   }
-  res.json(post);
 });
 
-// POST create new post
-router.post("/", (req: Request, res: Response) => {
-  const { authorId, title, content, type } = req.body;
+router.post("/", async (req: Request, res: Response) => {
+  try {
+    const { authorId, title, content, type } = req.body;
 
-  if (!authorId || !title || !content || !type) {
-    res.status(400).json({
-      error: "authorId, title, content, and type are required",
-    });
-    return;
+    if (!authorId || !title || !content || !type) {
+      res.status(400).json({
+        error: "authorId, title, content, and type are required",
+      });
+      return;
+    }
+
+    const authors = await readAuthors();
+    const author = authors.find((a) => a.id === authorId);
+
+    if (!author) {
+      res.status(404).json({ error: "Author not found" });
+      return;
+    }
+
+    const validTypes: PostType[] = ["Games", "Sports", "Study"];
+    if (!validTypes.includes(type)) {
+      res.status(400).json({
+        error: "Invalid post type. Must be Games, Sports, or Study",
+      });
+      return;
+    }
+
+    const newPost: Post = {
+      id: Date.now().toString(),
+      authorId,
+      title,
+      content,
+      type,
+      createdAt: new Date(),
+    };
+
+    const posts = await readPosts();
+    posts.unshift(newPost);
+    await writePosts(posts);
+
+    res.status(201).json(newPost);
+  } catch (error) {
+    console.error("Error creating post:", error);
+    res.status(500).json({ error: "Internal server error" });
   }
-
-  const author = authors.find((a) => a.id === authorId);
-  if (!author) {
-    res.status(404).json({ error: "Author not found" });
-    return;
-  }
-
-  const validTypes: PostType[] = ["Games", "Sports", "Study"];
-  if (!validTypes.includes(type)) {
-    res.status(400).json({
-      error: "Invalid post type. Must be Games, Sports, or Study",
-    });
-    return;
-  }
-
-  const newPost: Post = {
-    id: Date.now().toString(),
-    authorId,
-    title,
-    content,
-    type,
-    createdAt: new Date(),
-  };
-
-  posts.unshift(newPost);
-  res.status(201).json(newPost);
 });
 
 export default router;

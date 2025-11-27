@@ -7,7 +7,9 @@ A REST API for a microblog application built with Express.js and TypeScript.
 - Create and manage authors
 - Create and manage posts with categories (Games, Sports, Study)
 - Filter posts by author and type
-- In-memory data storage
+- User authentication (login/logout)
+- JSON file-based persistent storage
+- Author name uniqueness validation
 
 ## Getting Started
 
@@ -58,8 +60,36 @@ npm start
 
 Valid post types: `Games`, `Sports`, `Study`
 
+### User Authentication
+- `POST /api/user/login` - Login
+  ```json
+  {
+    "username": "admin",
+    "password": "admin123"
+  }
+  ```
+  Returns: `{ success: boolean, message: string }`
+
+- `POST /api/user/logout` - Logout
+  Returns: `{ success: boolean, message: string }`
+
 ## Tech Stack
 
 - Express.js
 - TypeScript
 - CORS enabled
+- JSON file-based database
+
+## Data Persistence
+
+Data is stored in JSON files in the `src/db/` directory:
+- `authors.json` - All authors
+- `posts.json` - All posts
+- `user.json` - User credentials and login state
+
+Files are automatically created on first server start.
+
+## Default Credentials
+
+- Username: `admin`
+- Password: `admin123`
